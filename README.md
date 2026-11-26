@@ -1,4 +1,4 @@
-# Docencia-Servicio HSLV
+# Docencia HSLV
 
 Plataforma para el seguimiento de las prácticas formativas de las universidades en convenio con el **Hospital Susana López de Valencia E.S.E.** (Popayán).
 
@@ -7,7 +7,7 @@ Plataforma para el seguimiento de las prácticas formativas de las universidades
 ## Qué incluye
 
 - Ingreso por perfiles: Coordinación, Universidad (con la clave de cada institución), Docentes y Estudiantes.
-- Universidades en convenio con sus autoridades, programas, rotaciones, cupos y actas del comité docencia-servicio.
+- Universidades en convenio con sus autoridades, programas, rotaciones, cupos y actas del comité de docencia.
 - Carga de documentos en PDF y verificación por Coordinación con lista de criterios e historial.
 - Control de ingreso con tarjetas NFC y control de almuerzos.
 - Pantalla por programa con resumen, rotaciones ofertadas y cuadro de turnos del mes.

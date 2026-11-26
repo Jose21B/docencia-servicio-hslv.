@@ -2127,10 +2127,10 @@ applyTheme();load();sload();render();
 /* Pantalla de bienvenida con barra de progreso */
 (function(){const sp=document.getElementById('splash');if(!sp)return;
   const fill=document.getElementById('spFill'),pct=document.getElementById('spPct'),txt=document.getElementById('spTxt'),bar=document.getElementById('spBar');
-  const fast=matchMedia('(prefers-reduced-motion: reduce)').matches,D=fast?900:3000,steps=[[0,'Preparando la plataforma…'],[25,'Cargando universidades y convenios…'],[50,'Cargando programas y rotaciones…'],[75,'Verificando documentos…'],[100,'¡Listo! Bienvenido']];
+  const fast=matchMedia('(prefers-reduced-motion: reduce)').matches,D=fast?1500:4000,steps=[[0,'Preparando la plataforma…'],[25,'Cargando instituciones y convenios…'],[50,'Cargando programas y rotaciones…'],[75,'Verificando documentos…'],[100,'¡Listo! Bienvenido']];
   let ready=false;(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(()=>ready=true);
   const t0=performance.now();
-  function tick(){let k=Math.max(0,Math.min(1,(performance.now()-t0)/D));if(!ready&&k>.92)k=.92;const v=Math.round((1-Math.pow(1-k,2.2))*100);
+  function tick(){let k=Math.max(0,Math.min(1,(performance.now()-t0)/D));const v=Math.round(k*100);
     fill.style.width=v+'%';pct.textContent=v+'%';bar.setAttribute('aria-valuenow',v);txt.textContent=(steps.filter(s=>v>=s[0]).pop()||steps[0])[1];
     if(v<100)requestAnimationFrame(tick);else setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600);const f=document.querySelector('#root .prof');if(f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true})},fast?150:450)}
   requestAnimationFrame(tick);

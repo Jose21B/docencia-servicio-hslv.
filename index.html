@@ -172,7 +172,7 @@ kbd{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-b
 .row.end{justify-content:flex-end} .row.nw{flex-wrap:nowrap}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field label,.lbl{font-size:12.5px;font-weight:600;color:var(--muted)}
-input[type=text],input[type=password],input[type=date],input[type=time],input[type=search],input[type=email],select,textarea{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 11px;width:100%;min-width:0;transition:border-color .15s,box-shadow .15s}
+input:not([type]),input[type=text],input[type=url],input[type=number],input[type=password],input[type=date],input[type=time],input[type=search],input[type=email],select,textarea{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:8px 11px;width:100%;min-width:0;transition:border-color .15s,box-shadow .15s}
 textarea{min-height:120px;font-family:var(--mono);font-size:12.5px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
@@ -718,6 +718,54 @@ h1{font-size:clamp(20px,1vw + 14px,25px)}
 .modal.modal-lg{width:min(860px,100%)}
 .prog-line{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
 .prog-line .bar{height:10px}
+
+/* ===== Encuestas ===== */
+.enc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.enc-card{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh1);transition:border-color .15s,transform .15s,box-shadow .15s}
+.enc-card[data-act]{cursor:pointer}.enc-card[data-act]:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--sh2,var(--sh1))}
+.enc-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.enc-ic.ok{background:var(--ok-soft);color:var(--ok)}
+.enc-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}.enc-b h3{margin:0;font-size:15px;line-height:1.3}.enc-b p{margin:0}
+.enc-pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.enc-ban{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);color:var(--ink);margin-bottom:16px;font-size:13.5px}
+.enc-ban>svg{color:var(--accent);flex:none}.enc-ban span{flex:1}
+.encf{display:grid;gap:12px}
+.eq{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0;display:grid;gap:10px;min-width:0;transition:border-color .15s}
+.eq.err{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 5%,transparent)}
+.eq legend{display:flex;gap:10px;align-items:flex-start;padding:0;font-weight:600;font-size:14px;line-height:1.4;float:left;width:100%}
+.eq legend+*{clear:both}
+.eq-n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.eq-req{color:var(--bad);margin-left:3px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.sc span{display:grid;place-items:center;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:15px;transition:all .12s}
+.opt.sc:hover span{border-color:var(--accent)}
+.opt.sc input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opts{display:flex;flex-direction:column;gap:6px}.row-opts{flex-direction:row;flex-wrap:wrap}
+.opt.ln span{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13.5px;transition:all .12s}
+.opt.ln span::before{content:"";flex:none;width:16px;height:16px;border:1.5px solid var(--muted);border-radius:5px;background:var(--surface)}
+.opt.ln input[type=radio]+span::before{border-radius:50%}
+.opt.ln:hover span{border-color:var(--accent)}
+.opt.ln input:checked+span{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.opt.ln input:checked+span::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.modo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.opt.card-opt span{display:flex;flex-direction:column;gap:5px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;height:100%;box-sizing:border-box;transition:all .12s}
+.opt.card-opt b{display:flex;gap:8px;align-items:center;font-size:13.5px}.opt.card-opt small{color:var(--muted);font-size:12.5px;line-height:1.45}
+.opt.card-opt input:checked+span{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.qlist{display:flex;flex-direction:column;gap:8px}
+.qrow{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.qrow-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.qrow-b b{font-size:13.5px}
+.cmts{display:flex;flex-direction:column;gap:8px}
+.cmts blockquote{margin:0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 10px 10px 0}
+.cmts p{margin:0 0 4px;font-size:13.5px}.cmts cite{font-style:normal;font-size:11.5px;color:var(--muted)}
+tr.clk{cursor:pointer}
+@media (max-width:640px){.enc-grid{grid-template-columns:minmax(0,1fr)}.enc-ban{flex-wrap:wrap}.qrow{flex-wrap:wrap}.scale .opt.sc span{height:38px}}
+
+textarea{font-family:var(--body);line-height:1.5}
 </style>
 </head>
 <body>
@@ -924,7 +972,7 @@ function seed(){
 /* ================= Almacenamiento ================= */
 const KEY='docencia_servicio_hslv_v12';
 let DB,S=null;
-function load(){try{const r=localStorage.getItem(KEY);if(r){DB=JSON.parse(r);migrate();return}}catch(e){}DB=seed();save()}
+function load(){try{const r=localStorage.getItem(KEY);if(r){DB=JSON.parse(r);migrate();ensureEnc();return}}catch(e){}DB=seed();ensureEnc();save()}
 function migrate(){DB.comidas=(DB.comidas||[]).filter(c=>c.tipo==='almuerzo');DB.config.horarios={almuerzo:(DB.config.horarios&&DB.config.horarios.almuerzo)||['11:30','14:30']};DB.programas=DB.programas||[];DB.programas.forEach(x=>x.rotaciones=x.rotaciones||[]);DB.universidades.forEach(u=>{u.docs=u.docs||{};u.actas=u.actas||[];u.rector=u.rector||{nombre:''};u.decano=u.decano||{nombre:''}});DB.config.verificador=DB.config.verificador||'Coordinación de Docencia'}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('No se pudo guardar en este navegador. Exporta una copia desde Configuración.','bad')}}
 function ssave(){try{sessionStorage.setItem(KEY+'_s',JSON.stringify(S))}catch(e){}}
@@ -994,6 +1042,11 @@ const I={
  card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',
  key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>',
  chev:'<path d="m9 6 6 6-6 6"/>',
+ clip:'<rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  shield:'<path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
@@ -1013,10 +1066,10 @@ const ic=(n,s=18)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 2
 /* ================= Estado de UI ================= */
 const U={rotOpen:new Set(),progSel:'',progTab:'resumen',rotTipo:'',rotSolo:false,tMes:'',tRot:'',tServ:'',pv:null,progUni:'',lg:{perfil:null,uni:null},ver:null,vAnim:false,revTab:'pend',revTipo:'',view:null,f:{q:'',uni:'',serv:'',est:''},drawer:null,punto:null,lastAcc:null,lastCom:null,tipoCom:null,fuera:false,rep:{desde:'',hasta:'',uni:''},preview:null,lgErr:'',sort:{},pg:{},sel:new Set(),anim:true,flash:false,mute:false,cmd:null,dAnim:false,mAnim:false};
 const NAV={
-  admin:[['a-panel','Panel general','home','Seguimiento'],['a-revision','Revisión documental','filecheck','Seguimiento'],['a-est','Estudiantes','users','Seguimiento'],['a-doc','Docentes','cap','Seguimiento'],['a-uni','Instituciones y convenios','building','Convenios'],['a-prog','Programas y cupos','cap','Convenios'],['a-serv','Servicios y cupos','grid','Convenios'],['t-ingreso','Control de ingreso NFC','nfc','Operación'],['t-comida','Control de almuerzos','utensils','Operación'],['a-rep','Reportes e indicadores','chart','Gestión'],['a-config','Configuración','sliders','Gestión']],
-  universidad:[['u-panel','Seguimiento','home','Mi universidad'],['u-inst','Información institucional','building','Mi universidad'],['u-docs','Documentos institucionales','filecheck','Mi universidad'],['u-est','Listado de estudiantes','users','Mi universidad'],['u-doc','Listado de docentes','cap','Mi universidad'],['u-rep','Reportes','chart','Mi universidad'],['x-clave','Cambiar contraseña','key','Cuenta']],
-  docente:[['d-est','Mis estudiantes','users','Docencia'],['d-docs','Mis documentos','filecheck','Docencia'],['x-clave','Cambiar contraseña','key','Cuenta']],
-  estudiante:[['e-inicio','Mi rotación','home','Rotación'],['e-docs','Mis documentos','filecheck','Rotación'],['e-reg','Ingresos y almuerzos','clock','Rotación'],['x-clave','Cambiar contraseña','key','Cuenta']],
+  admin:[['a-panel','Panel general','home','Seguimiento'],['a-revision','Revisión documental','filecheck','Seguimiento'],['a-est','Estudiantes','users','Seguimiento'],['a-doc','Docentes','cap','Seguimiento'],['a-uni','Instituciones y convenios','building','Convenios'],['a-prog','Programas y cupos','cap','Convenios'],['a-serv','Servicios y cupos','grid','Convenios'],['t-ingreso','Control de ingreso NFC','nfc','Operación'],['t-comida','Control de almuerzos','utensils','Operación'],['a-rep','Reportes e indicadores','chart','Gestión'],['a-enc','Encuestas','clip','Gestión'],['a-config','Configuración','sliders','Gestión']],
+  universidad:[['u-panel','Seguimiento','home','Mi universidad'],['u-inst','Información institucional','building','Mi universidad'],['u-docs','Documentos institucionales','filecheck','Mi universidad'],['u-est','Listado de estudiantes','users','Mi universidad'],['u-doc','Listado de docentes','cap','Mi universidad'],['u-rep','Reportes','chart','Mi universidad'],['x-enc','Encuestas','clip','Mi universidad'],['x-clave','Cambiar contraseña','key','Cuenta']],
+  docente:[['d-est','Mis estudiantes','users','Docencia'],['d-docs','Mis documentos','filecheck','Docencia'],['x-enc','Encuestas','clip','Docencia'],['x-clave','Cambiar contraseña','key','Cuenta']],
+  estudiante:[['e-inicio','Mi rotación','home','Rotación'],['e-docs','Mis documentos','filecheck','Rotación'],['e-reg','Ingresos y almuerzos','clock','Rotación'],['x-enc','Encuestas','clip','Rotación'],['x-clave','Cambiar contraseña','key','Cuenta']],
   porteria:[['t-ingreso','Control de ingreso NFC','nfc','Operación']],
   casino:[['t-comida','Control de almuerzos','utensils','Operación']]
 };
@@ -1723,6 +1776,107 @@ VIEWS['a-rep']=()=>{const tab=U.repTab||'ind';
    `<div class="seg pp-tabs" role="tablist">${[['ind','Indicadores'],['docs','Documentos'],['asis','Asistencia y almuerzos'],['conv','Convenios y cupos']].map(([k,l])=>`<button role="tab" class="${tab===k?'on':''}" data-act="repTab" data-k="${k}">${l}</button>`).join('')}</div>`+
    (tab==='docs'?repDocs():tab==='asis'?repView('',true):tab==='conv'?repConvenios():repIndicadores())};
 
+/* ---------- Encuestas ---------- */
+const ENC_ROL={estudiante:'Estudiantes',docente:'Docentes',universidad:'Instituciones educativas'};
+const ENC_T={escala:'Escala de 1 a 5',unica:'Selección única',multiple:'Selección múltiple',texto:'Respuesta abierta'};
+const encId=()=>'Q'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
+function encDefaults(){const E=(q,lo,hi)=>({id:encId(),t:'escala',q,req:true,lo:lo||'Muy insatisfecho',hi:hi||'Muy satisfecho'}),O=(t,q,ops,req=true)=>({id:encId(),t,q,ops,req}),X=q=>({id:encId(),t:'texto',q,req:false});
+  return [
+  {id:'ENC1',nombre:'Evaluación de la práctica (experiencia)',desc:'Conozca la experiencia de los estudiantes durante su rotación en los servicios del hospital: inducción, acompañamiento docente, trato, escenarios y bienestar.',dirigido:['estudiante'],modo:'interna',url:'',activa:true,periodo:'2026-2',cierre:'',preguntas:[
+    E('La inducción recibida al iniciar la rotación'),E('El acompañamiento y la supervisión de su docente'),E('El trato recibido por el personal del servicio'),E('El cumplimiento de los objetivos de aprendizaje de la rotación'),E('Las oportunidades para participar en actividades asistenciales'),E('La disponibilidad de equipos, insumos y espacios para la práctica'),E('Las condiciones de seguridad y bioseguridad durante la práctica'),E('El servicio de almuerzo en el casino'),
+    O('unica','¿Recomendaría el hospital como escenario de práctica?',['Sí','Tal vez','No']),X('¿Qué aspectos destaca de su práctica?'),X('¿Qué aspectos deberían mejorar?')]},
+  {id:'ENC2',nombre:'Evaluación del convenio',desc:'Valoración de la relación docencia-servicio por parte de las instituciones educativas: cumplimiento de compromisos, comunicación, escenarios y comité.',dirigido:['universidad'],modo:'interna',url:'',activa:true,periodo:'2026-2',cierre:'',preguntas:[
+    E('Cumplimiento de los compromisos del convenio por parte del hospital'),E('Comunicación con la Coordinación de Docencia'),E('Oportunidad en la verificación de documentos'),E('Disponibilidad de cupos y escenarios de práctica'),E('Calidad de los escenarios para la formación de los estudiantes'),E('Funcionamiento del comité de docencia-servicio'),E('Cumplimiento de la contraprestación pactada'),
+    O('unica','¿Desea renovar el convenio con el hospital?',['Sí','En evaluación','No']),X('Observaciones y propuestas de mejora para el convenio')]},
+  {id:'ENC3',nombre:'Identificación de necesidades para el personal docente y en formación',desc:'Detecta las necesidades de capacitación, recursos y apoyo de docentes y estudiantes para planear el plan de formación institucional.',dirigido:['docente','estudiante'],modo:'interna',url:'',activa:true,periodo:'2026-2',cierre:'',preguntas:[
+    O('multiple','¿En qué temas requiere capacitación?',['Seguridad del paciente','Bioseguridad y prevención de infecciones','Humanización y trato digno','Historia clínica electrónica','Soporte vital básico y avanzado','Guías y protocolos institucionales','Docencia clínica y evaluación','Investigación','Comunicación asertiva']),
+    E('¿Qué tan preparado se siente para desempeñar su rol en el servicio?','Nada preparado','Muy preparado'),
+    O('multiple','¿Qué recursos necesita para su práctica o labor docente?',['Biblioteca y bases de datos','Simulación clínica','Aulas y espacios de reunión','Equipos de cómputo','Material de bioseguridad','Casilleros y áreas de descanso']),
+    O('unica','Modalidad de capacitación preferida',['Presencial','Virtual','Mixta']),O('unica','Horario preferido',['Mañana','Tarde','Fin de semana']),X('Otras necesidades que quiera informar')]}]}
+function encPobl(e){const o=[];if(e.dirigido.includes('estudiante'))DB.estudiantes.filter(p=>p.aval).forEach(p=>o.push({rol:'estudiante',oid:p.cedula,nombre:p.nombre,univId:p.univId}));
+  if(e.dirigido.includes('docente'))DB.docentes.forEach(p=>o.push({rol:'docente',oid:p.cedula,nombre:p.nombre,univId:p.univId}));
+  if(e.dirigido.includes('universidad'))DB.universidades.filter(u=>u.activo!==false).forEach(u=>o.push({rol:'universidad',oid:u.id,nombre:u.nombre,univId:u.id}));return o}
+const encResps=(e,per)=>DB.respuestas.filter(r=>r.enc===e.id&&r.periodo===(per||e.periodo));
+const encMine=e=>DB.respuestas.find(r=>r.enc===e.id&&r.periodo===e.periodo&&r.rol===S.rol&&r.oid===S.id);
+const encOpen=e=>e.activa&&(!e.cierre||e.cierre>=TODAY());
+function encPara(){if(!['estudiante','docente','universidad'].includes(S.rol))return[];const p=me();if(S.rol==='estudiante'&&!p.aval)return[];return DB.encuestas.filter(e=>e.dirigido.includes(S.rol)&&(encOpen(e)||encMine(e)))}
+const encPend=()=>encPara().filter(e=>encOpen(e)&&!encMine(e));
+function demoRespuestas(){const R=[],T=TODAY(),rnd=a=>a[Math.floor(Math.random()*a.length)],sc=b=>Math.max(1,Math.min(5,Math.round(b+(Math.random()*2-1.1)))),E=encDefaults();
+  DB.encuestas.forEach(e=>{encPobl(e).forEach(x=>{if(Math.random()>(x.rol==='universidad'?.55:.45))return;const r={};const b=3.4+Math.random()*1.3;
+    e.preguntas.forEach(q=>{if(q.t==='escala')r[q.id]=sc(b);else if(q.t==='unica')r[q.id]=Math.random()<.72?q.ops[0]:rnd(q.ops);else if(q.t==='multiple')r[q.id]=q.ops.filter(()=>Math.random()<.32);else if(Math.random()<.35)r[q.id]=rnd(q.id===e.preguntas[e.preguntas.length-1].id?['Mejorar la disponibilidad de espacios para descanso.','Mayor comunicación con el servicio antes de iniciar.','Agilizar la entrega de la tarjeta NFC.','Más sesiones académicas con los especialistas.']:['Excelente disposición del personal para enseñar.','Buena organización de la rotación.','El acompañamiento docente fue permanente.','Variedad de casos clínicos.'])});
+    R.push({id:encId(),enc:e.id,periodo:e.periodo,rol:x.rol,oid:x.oid,nombre:x.nombre,univId:x.univId,via:'app',fecha:addDays(T,-Math.floor(Math.random()*45))+'T'+String(7+Math.floor(Math.random()*11)).padStart(2,'0')+':'+String(Math.floor(Math.random()*60)).padStart(2,'0')+':00',r})})});return R}
+function encGuardar(e,r,via){const p=me();DB.respuestas.push({id:encId(),enc:e.id,periodo:e.periodo,rol:S.rol,oid:S.id,nombre:p.nombre,univId:S.rol==='universidad'?S.id:p.univId,via,fecha:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,19),r});save()}
+function ensureEnc(){if(!DB.encuestas){DB.encuestas=encDefaults();DB.respuestas=[];DB.respuestas=demoRespuestas()}DB.respuestas=DB.respuestas||[]}
+function encFormHTML(e,prev){
+  const qh=(q,i)=>{const n=`<span class="eq-n">${i+1}</span>`,rq=q.req?'<span class="eq-req" aria-label="Obligatoria">*</span>':'';let b='';
+    if(q.t==='escala')b=`<div class="scale" role="radiogroup">${[1,2,3,4,5].map(v=>`<label class="opt sc"><input type="radio" name="${q.id}" value="${v}"><span><b>${v}</b></span></label>`).join('')}</div><div class="scale-l"><span>${esc(q.lo||'Muy insatisfecho')}</span><span>${esc(q.hi||'Muy satisfecho')}</span></div>`;
+    else if(q.t==='unica'||q.t==='multiple')b=`<div class="opts">${(q.ops||[]).map(o=>`<label class="opt ln"><input type="${q.t==='unica'?'radio':'checkbox'}" name="${q.id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>${q.t==='multiple'?'<span class="small muted">Puede marcar varias opciones.</span>':''}`;
+    else b=`<textarea name="${q.id}" rows="3" maxlength="800" placeholder="Escriba su respuesta"></textarea>`;
+    return `<fieldset class="eq" data-q="${q.id}"><legend>${n}<span>${esc(q.q)}${rq}</span></legend>${b}</fieldset>`};
+  return `<div class="card-head"><div><h2>${esc(e.nombre)}</h2><span class="small muted">${prev?'Vista previa · las respuestas no se guardan':'Período '+esc(e.periodo)+' · '+e.preguntas.length+' preguntas'}</span></div><button class="ibtn" type="button" data-act="closeModal" aria-label="Cerrar">${ic('x')}</button></div>
+   <p class="small muted" style="margin:0">${esc(e.desc)} Las preguntas con <b class="eq-req">*</b> son obligatorias.</p>
+   <form data-form="encResp" data-id="${e.id}" ${prev?'data-prev="1"':''} class="encf">${e.preguntas.map(qh).join('')}
+   <div class="row end"><button type="button" class="btn ghost" data-act="closeModal">Cancelar</button><button class="btn primary">${ic('check',16)}${prev?'Probar envío':'Enviar respuestas'}</button></div></form>`}
+function encRespHTML(r){const e=DB.encuestas.find(x=>x.id===r.enc);
+  return `<div class="card-head"><div><h2>Respuesta de ${esc(r.nombre)}</h2><span class="small muted">${esc(e?e.nombre:'')} · ${fdate(r.fecha.slice(0,10))} ${ftime(r.fecha)} · ${ROL_N[r.rol]}${r.univId&&r.rol!=='universidad'?' · '+esc(uni(r.univId)?.nombre||''):''}</span></div><button class="ibtn" data-act="closeModal" aria-label="Cerrar">${ic('x')}</button></div>
+   ${r.via==='forms'?`<div class="alert">${ic('info',16)}<span>Respondió en el formulario externo. Las respuestas se consultan en el formulario de Microsoft Forms o Google Forms.</span></div>`:`<dl class="kv">${(e?e.preguntas:[]).map(q=>{const v=r.r[q.id];return `<dt>${esc(q.q)}</dt><dd>${v===undefined||v===''||(Array.isArray(v)&&!v.length)?'<span class="muted">Sin respuesta</span>':Array.isArray(v)?esc(v.join(', ')):q.t==='escala'?`<b>${v}</b> de 5`:esc(v)}</dd>`}).join('')}</dl>`}`}
+/* resultados */
+function encResultados(e){const per=U.encPer||e.periodo,uf=U.encUni||'',P=encPobl(e).filter(x=>!uf||x.univId===uf),R=encResps(e,per).filter(r=>!uf||r.univId===uf),app=R.filter(r=>r.via!=='forms');
+  const sc=e.preguntas.filter(q=>q.t==='escala'),vals=q=>app.map(r=>r.r[q.id]).filter(v=>v>=1),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+  const all=sc.flatMap(vals),fav=all.length?Math.round(all.filter(v=>v>=4).length/all.length*100):null,tasa=P.length?Math.round(R.length/P.length*100):0;
+  const pers=[...new Set(DB.respuestas.filter(r=>r.enc===e.id).map(r=>r.periodo).concat(e.periodo))].sort().reverse();
+  const unis=[...new Set(encPobl(e).map(x=>x.univId))].map(uni).filter(Boolean);
+  const filt=`<div class="card"><div class="form-grid"><div class="field"><label for="eqPer">Período</label><select id="eqPer" data-encper>${pers.map(p=>`<option ${p===per?'selected':''}>${esc(p)}</option>`).join('')}</select></div><div class="field"><label for="eqUni">Institución</label><select id="eqUni" data-encuni><option value="">Todas</option>${unis.map(u=>`<option value="${u.id}" ${u.id===uf?'selected':''}>${esc(u.nombre)}</option>`).join('')}</select></div></div></div>`;
+  const tiles=`<div class="tiles">${tile('Respuestas',R.length,`de ${P.length} encuestados posibles`,'','clip')}${tile('Tasa de respuesta',tasa+'%',tasa>=60?'Participación adecuada':'Promueva la participación',tasa>=60?'ok':tasa>=30?'warn':'bad','users')}${sc.length?tile('Promedio general',all.length?avg(all).toFixed(1).replace('.',','):'—','sobre 5 en preguntas de escala','info','chart'):''}${sc.length?tile('Valoración favorable',fav===null?'—':fav+'%','respuestas con 4 o 5',fav===null?'':fav>=80?'ok':fav>=60?'warn':'bad','check'):''}</div>`;
+  const porUni=chartCard('Participación por institución','compara cuántos encuestados de cada institución respondieron frente a los que podían hacerlo en el período.',hbars(unis.filter(u=>!uf||u.id===uf).map(u=>({l:u.nombre,v:R.filter(r=>r.univId===u.id).length,max:encPobl(e).filter(x=>x.univId===u.id).length||1,tone:'ok'})).filter(x=>x.max)));
+  if(e.modo==='forms'&&!app.length)return filt+tiles+`<div class="alert">${ic('info',16)}<span>Esta encuesta se responde en un formulario externo. Aquí ve la participación; el detalle de las respuestas está en el formulario. ${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">Abrir el formulario</a>`:''}</span></div><div class="grid g2 ch-grid">${porUni}</div>`;
+  const qs=e.preguntas.map((q,i)=>{const t=`${i+1}. ${q.q}`;
+    if(q.t==='escala'){const v=vals(q),a=avg(v);return chartCard(t,`cada barra cuenta cuántas personas eligieron ese valor, de 5 (${q.hi||'Muy satisfecho'}) a 1 (${q.lo||'Muy insatisfecho'}). El promedio es ${v.length?a.toFixed(1).replace('.',','):'—'} sobre 5.`,hbars([5,4,3,2,1].map(n=>({l:n+(n===5?' · '+(q.hi||'Muy satisfecho'):n===1?' · '+(q.lo||'Muy insatisfecho'):''),v:v.filter(x=>x===n).length,max:v.length||1,tone:n>=4?'ok':n===3?'warn':'bad'})),{empty:'Sin respuestas.'}),v.length?pill('Promedio '+a.toFixed(1).replace('.',','),a>=4?'ok':a>=3?'warn':'bad'):'')}
+    if(q.t==='unica'||q.t==='multiple'){const n=app.filter(r=>r.r[q.id]!==undefined&&r.r[q.id]!=='').length;return chartCard(t,q.t==='multiple'?'cada barra muestra cuántas personas marcaron esa opción. Una persona puede marcar varias, por eso la suma puede superar el total.':'cada barra muestra cuántas personas eligieron esa opción y su porcentaje del total de respuestas.',hbars((q.ops||[]).map(o=>{const c=app.filter(r=>Array.isArray(r.r[q.id])?r.r[q.id].includes(o):r.r[q.id]===o).length;return{l:o,v:c,max:n||1,tip:`${o}: ${c} (${n?Math.round(c/n*100):0}%)`}}).sort((a,b)=>q.t==='multiple'?b.v-a.v:0),{empty:'Sin respuestas.'}))}
+    const tx=app.filter(r=>(r.r[q.id]||'').trim()).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+    return `<div class="card ch-card"><div class="card-head"><h3>${esc(t)}</h3>${pill(tx.length+' comentario(s)','info')}</div>${tx.length?`<div class="cmts">${tx.slice(0,8).map(r=>`<blockquote><p>${esc(r.r[q.id])}</p><cite>${esc(r.rol==='universidad'?r.nombre:ROL_N[r.rol]+' · '+(uni(r.univId)?.nombre||''))} · ${fdate(r.fecha.slice(0,10))}</cite></blockquote>`).join('')}</div>${tx.length>8?`<span class="small muted">Y ${tx.length-8} más. Copie las respuestas para verlas todas.</span>`:''}`:emptyBox('Sin comentarios.','inbox')}</div>`});
+  const resumen=sc.length?chartCard('Promedio por pregunta de escala','cada barra es el promedio de la pregunta sobre 5. Verde: 4 o más; amarillo: entre 3 y 4; rojo: menos de 3. Las barras más cortas señalan dónde mejorar.',hbars(sc.map(q=>{const a=avg(vals(q));return{l:q.q,v:Math.round(a*10)/10,max:5,tone:a>=4?'ok':a>=3?'warn':'bad'}}),{fmt:v=>String(v).replace('.',',')})):'';
+  return filt+tiles+`<div class="row end"><button class="btn sm" data-act="encCopy" data-id="${e.id}">${ic('copy',14)}Copiar respuestas para Excel</button></div><div class="grid g2 ch-grid">${resumen}${porUni}</div><div class="grid g2 ch-grid">${qs.join('')}</div>`}
+function encPreguntasTab(e){
+  return `<div class="card"><div class="card-head"><div><h3>Preguntas</h3><span class="small muted">${e.preguntas.length} preguntas · se aplican en el formulario del software</span></div><div class="row"><button class="btn sm" data-act="encPrev" data-id="${e.id}">${ic('eye',14)}Vista previa</button><button class="btn sm primary" data-act="encQ" data-id="${e.id}" data-q="">${ic('plus',14)}Agregar pregunta</button></div></div>
+   ${e.modo==='forms'?`<div class="alert">${ic('info',16)}<span>La encuesta está enlazada a un formulario externo; estas preguntas no se muestran a los encuestados mientras use el enlace.</span></div>`:''}
+   <div class="qlist">${e.preguntas.map((q,i)=>`<div class="qrow"><span class="eq-n">${i+1}</span><div class="qrow-b"><b>${esc(q.q)}${q.req?' <span class="eq-req">*</span>':''}</b><span class="small muted">${ENC_T[q.t]}${q.ops?' · '+esc(q.ops.join(' · ')):''}${q.t==='escala'?' · '+esc((q.lo||'Muy insatisfecho')+' → '+(q.hi||'Muy satisfecho')):''}</span></div><div class="row"><button class="ibtn" data-act="encMv" data-id="${e.id}" data-i="${i}" data-d="-1" aria-label="Subir" ${i?'':'disabled'}>${ic('up',16)}</button><button class="ibtn" data-act="encMv" data-id="${e.id}" data-i="${i}" data-d="1" aria-label="Bajar" ${i<e.preguntas.length-1?'':'disabled'}>${ic('down',16)}</button><button class="ibtn" data-act="encQ" data-id="${e.id}" data-q="${q.id}" aria-label="Editar">${ic('edit',16)}</button><button class="ibtn" data-act="encQdel" data-id="${e.id}" data-q="${q.id}" aria-label="Eliminar">${ic('trash',16)}</button></div></div>`).join('')||emptyBox('Aún no hay preguntas.','clip')}</div></div>`}
+function encConfigTab(e){const ck=(r)=>`<label class="opt ln"><input type="checkbox" name="dir" value="${r}" ${e.dirigido.includes(r)?'checked':''}><span>${ENC_ROL[r]}</span></label>`;
+  return `<form class="card" data-form="encConf" data-id="${e.id}" style="display:grid;gap:16px">
+   <div class="form-grid"><div class="field" style="grid-column:1/-1"><label for="ecN">Nombre de la encuesta</label><input id="ecN" required maxlength="140" value="${esc(e.nombre)}"></div>
+   <div class="field" style="grid-column:1/-1"><label for="ecD">Descripción para los encuestados</label><textarea id="ecD" rows="2" maxlength="400">${esc(e.desc)}</textarea></div>
+   <div class="field"><label for="ecP">Período de aplicación</label><input id="ecP" required maxlength="20" value="${esc(e.periodo)}" placeholder="2026-2"><span class="small muted">Al cambiarlo, todos vuelven a quedar pendientes. Las respuestas anteriores se conservan.</span></div>
+   <div class="field"><label for="ecC">Fecha de cierre (opcional)</label><input type="date" id="ecC" value="${esc(e.cierre||'')}"></div></div>
+   <div class="field"><label>Dirigida a</label><div class="opts row-opts">${['estudiante','docente','universidad'].map(ck).join('')}</div></div>
+   <div class="field"><label>Forma de aplicación</label><div class="modo">
+     <label class="opt card-opt"><input type="radio" name="modo" value="interna" ${e.modo!=='forms'?'checked':''}><span><b>${ic('clip',16)}Formulario del software</b><small>Las preguntas se responden aquí y las respuestas quedan guardadas con los datos de cada encuestado, con gráficas de resultados.</small></span></label>
+     <label class="opt card-opt"><input type="radio" name="modo" value="forms" ${e.modo==='forms'?'checked':''}><span><b>${ic('link',16)}Enlace a Microsoft Forms o Google Forms</b><small>El encuestado abre su formulario y luego confirma que lo respondió. Aquí se controla la participación.</small></span></label></div></div>
+   <div class="field"><label for="ecU">Enlace del formulario externo</label><input type="url" id="ecU" value="${esc(e.url||'')}" placeholder="https://forms.office.com/…"><span class="small muted">Solo se usa con la opción de enlace externo.</span></div>
+   <label class="opt ln"><input type="checkbox" id="ecA" ${e.activa?'checked':''}><span>Encuesta activa (visible para los encuestados)</span></label>
+   <div class="row end"><button class="btn primary">Guardar configuración</button></div></form>`}
+function encRespTab(e){const per=U.encPer||e.periodo,R=encResps(e,per),P=encPobl(e),done=new Set(R.map(r=>r.rol+'|'+r.oid)),pend=P.filter(x=>!done.has(x.rol+'|'+x.oid)),w=U.encWho||'resp';
+  const seg=`<div class="seg pp-tabs"><button class="${w==='resp'?'on':''}" data-act="encWho" data-k="resp">Respondieron (${R.length})</button><button class="${w==='pend'?'on':''}" data-act="encWho" data-k="pend">Pendientes (${pend.length})</button></div>`;
+  if(w==='pend')return seg+`<div class="card">${dtable('encpend',[{h:'Encuestado',v:x=>`<b>${esc(x.nombre)}</b>`,s:x=>x.nombre},{h:'Perfil',v:x=>ROL_N[x.rol],s:x=>x.rol},{h:'Institución',v:x=>esc(uni(x.univId)?.nombre||'—'),s:x=>uni(x.univId)?.nombre||''}],pend,{empty:'Todos respondieron.'})}</div>`;
+  return seg+`<div class="card">${dtable('encresp',[{h:'Fecha',v:r=>`${fdate(r.fecha.slice(0,10))} <span class="muted mono">${ftime(r.fecha)}</span>`,s:r=>r.fecha},{h:'Encuestado',v:r=>`<b>${esc(r.nombre)}</b>`,s:r=>r.nombre},{h:'Perfil',v:r=>ROL_N[r.rol],s:r=>r.rol},{h:'Institución',v:r=>esc(uni(r.univId)?.nombre||'—'),s:r=>uni(r.univId)?.nombre||''},{h:'Medio',v:r=>pill(r.via==='forms'?'Formulario externo':'Software',r.via==='forms'?'info':'ok')}],R.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)),{empty:'Aún no hay respuestas en este período.',row:r=>`data-act="encVer" data-id="${r.id}" class="clk"`})}</div>`}
+VIEWS['a-enc']=()=>{const sel=U.encSel&&DB.encuestas.find(e=>e.id===U.encSel);
+  if(sel){const tab=U.encTab||'res';
+    return `<div class="pp-top"><button class="btn sm ghost" data-act="encSel" data-id="">${ic('chevl',16)}Encuestas</button></div>`+head(esc(sel.nombre),esc(sel.desc),`${pill(sel.activa?(encOpen(sel)?'Activa':'Cerrada'):'Inactiva',sel.activa&&encOpen(sel)?'ok':'')}${pill(sel.modo==='forms'?'Formulario externo':'Formulario del software','info')}`)+
+     `<div class="seg pp-tabs" role="tablist">${[['res','Resultados'],['resp','Encuestados'],['preg','Preguntas'],['conf','Configuración']].map(([k,l])=>`<button role="tab" class="${tab===k?'on':''}" data-act="encTab" data-k="${k}">${l}</button>`).join('')}</div>`+
+     (tab==='preg'?encPreguntasTab(sel):tab==='conf'?encConfigTab(sel):tab==='resp'?encRespTab(sel):encResultados(sel))}
+  const tot=DB.encuestas.reduce((a,e)=>a+encResps(e).length,0),pob=DB.encuestas.filter(e=>e.activa).reduce((a,e)=>a+encPobl(e).length,0);
+  return head('Encuestas','Coordinación configura cada encuesta, decide si se responde en el software o en un formulario externo, y consulta los resultados.',`<button class="btn primary" data-act="encNueva">${ic('plus',16)}Nueva encuesta</button>`)+
+   `<div class="tiles">${tile('Encuestas activas',DB.encuestas.filter(encOpen).length,`de ${DB.encuestas.length} encuestas`,'','clip')}${tile('Respuestas del período',tot,`de ${pob} encuestados posibles`,'info','users')}${tile('Tasa de respuesta',(pob?Math.round(tot/pob*100):0)+'%','todas las encuestas activas',pob&&tot/pob>=.6?'ok':'warn','chart')}</div>
+   <div class="enc-grid">${DB.encuestas.map(e=>{const R=encResps(e),P=encPobl(e),pc=P.length?Math.round(R.length/P.length*100):0;
+     return `<article class="enc-card" data-act="encSel" data-id="${e.id}" tabindex="0"><div class="enc-ic">${ic('clip',22)}</div><div class="enc-b"><div class="card-head"><h3>${esc(e.nombre)}</h3>${pill(e.activa?(encOpen(e)?'Activa':'Cerrada'):'Inactiva',e.activa&&encOpen(e)?'ok':'')}</div><p class="small muted">${esc(e.desc)}</p>
+      <div class="chips">${e.dirigido.map(r=>`<span class="tag">${ENC_ROL[r]}</span>`).join('')}<span class="tag">${e.modo==='forms'?ic('link',13)+'Formulario externo':ic('clip',13)+'En el software'}</span><span class="tag">Período ${esc(e.periodo)}</span></div>
+      <div class="enc-pr"><span class="small"><b class="num">${R.length}</b> de ${P.length} respondieron</span><b class="num">${pc}%</b></div>${bar(pc,pc>=60?'ok':pc>=30?'warn':'bad')}</div></article>`}).join('')}</div>`};
+VIEWS['x-enc']=()=>{const L=encPara();
+  return head('Encuestas','Su opinión ayuda a mejorar la relación docencia-servicio del hospital. Responder toma pocos minutos.')+
+   (L.length?`<div class="enc-grid">${L.map(e=>{const m=encMine(e);return `<article class="enc-card st"><div class="enc-ic ${m?'ok':''}">${ic(m?'check':'clip',22)}</div><div class="enc-b"><div class="card-head"><h3>${esc(e.nombre)}</h3>${m?pill('Respondida','ok'):pill('Pendiente','warn')}</div><p class="small muted">${esc(e.desc)}</p>
+     <div class="small muted">Período ${esc(e.periodo)}${e.cierre?' · cierra el '+fdate(e.cierre):''}${m?' · respondida el '+fdate(m.fecha.slice(0,10)):''}</div>
+     ${m?'':`<div class="row">${e.modo==='forms'?`<button class="btn primary" data-act="encAbrir" data-id="${e.id}">${ic('link',16)}Abrir formulario</button><button class="btn" data-act="encYa" data-id="${e.id}">Ya la respondí</button>`:`<button class="btn primary" data-act="encResponder" data-id="${e.id}">${ic('clip',16)}Responder encuesta</button>`}</div>`}</div></article>`}).join('')}</div>`:`<div class="card">${emptyBox('No tiene encuestas asignadas en este momento.','clip')}</div>`)};
+function encBanner(){const n=encPend().length;return n?`<div class="enc-ban">${ic('clip',18)}<span><b>Tiene ${n} encuesta${n>1?'s':''} pendiente${n>1?'s':''}.</b> Su opinión ayuda a mejorar las prácticas en el hospital.</span><button class="btn sm primary" data-act="go" data-v="x-enc">Responder</button></div>`:''}
+
 /* ---------- Docente ---------- */
 VIEWS['d-est']=()=>{const d=me(),es=DB.estudiantes.filter(e=>e.docente===d.cedula),e=estado(d,'docente');
   return head('Mis estudiantes',`${esc(progById(d.prog)?.nombre||'')} · ${esc(uni(d.univId)?.nombre)}${rotNombres(d).length?' · '+rotNombres(d).map(esc).join(', '):''}`)+
@@ -2063,6 +2217,29 @@ const A={
   goProg:d=>{U.progSel=d.id;U.progTab=d.tab||'resumen';U.rotTipo='';U.rotSolo=false;U.rotOpen=new Set();U.tMes='';U.tRot='';U.tServ='';U.view='p-prog';U.drawer=null;U.ver=null;U.pv=null;U.anim=true;render();const m=$('.main');if(m)m.scrollTop=0},
   progTab:d=>{U.progTab=d.k;U.anim=true;render()},
   progRot:d=>{U.progTab='rotaciones';U.rotTipo='';U.rotSolo=false;U.rotOpen=new Set([d.id]);U.anim=true;render();const el=document.querySelector(`[data-rot="${d.id}"]`);if(el)el.scrollIntoView({block:'center'})},
+  encSel:d=>{U.encSel=d.id||null;U.encTab='res';U.encPer='';U.encUni='';U.encWho='resp';U.anim=true;render();const m=$('.main');if(m)m.scrollTop=0},
+  encNueva:()=>{if(!isAdm())return;const T=TODAY(),e={id:encId(),nombre:'Nueva encuesta',desc:'',dirigido:['estudiante'],modo:'interna',url:'',activa:false,periodo:T.slice(0,4)+'-'+(+T.slice(5,7)<=6?1:2),cierre:'',preguntas:[]};DB.encuestas.push(e);save();A.encSel({id:e.id});U.encTab='conf';render();toast('Encuesta creada. Defina su nombre, a quién va dirigida y cómo se aplica; luego agregue las preguntas o el enlace del formulario.','ok')},
+  encTab:d=>{U.encTab=d.k;render()},
+  encWho:d=>{U.encWho=d.k;render()},
+  encPrev:d=>{MODAL_LG=true;openModal(encFormHTML(DB.encuestas.find(e=>e.id===d.id),true))},
+  encResponder:d=>{const e=DB.encuestas.find(x=>x.id===d.id);if(!e||encMine(e))return;MODAL_LG=true;openModal(encFormHTML(e))},
+  encAbrir:d=>{const e=DB.encuestas.find(x=>x.id===d.id);if(!e.url)return toast('Coordinación aún no ha registrado el enlace del formulario.','warn');window.open(e.url,'_blank','noopener');
+    openModal(`<div class="card-head"><h2>${esc(e.nombre)}</h2><button class="ibtn" data-act="closeModal" aria-label="Cerrar">${ic('x')}</button></div><p style="margin:0">Se abrió el formulario en otra pestaña. Cuando termine de enviarlo, confirme aquí para que Coordinación registre su participación.</p><div class="row end"><button class="btn ghost" data-act="closeModal">Todavía no</button><button class="btn primary" data-act="encYa" data-id="${e.id}" data-ok="1">${ic('check',16)}Ya la respondí</button></div>`)},
+  encYa:d=>{const e=DB.encuestas.find(x=>x.id===d.id);if(!d.ok){openModal(`<div class="card-head"><h2>Confirmar respuesta</h2><button class="ibtn" data-act="closeModal" aria-label="Cerrar">${ic('x')}</button></div><p style="margin:0">¿Ya envió el formulario de <b>${esc(e.nombre)}</b>? Su participación quedará registrada.</p><div class="row end"><button class="btn ghost" data-act="closeModal">Cancelar</button><button class="btn primary" data-act="encYa" data-id="${e.id}" data-ok="1">Sí, ya la respondí</button></div>`);return}
+    encGuardar(e,{},'forms');closeModal();toast('Gracias. Su participación quedó registrada.','ok');render()},
+  encVer:d=>{const r=DB.respuestas.find(x=>x.id===d.id);if(r){MODAL_LG=true;openModal(encRespHTML(r))}},
+  encQ:d=>{if(!isAdm())return toast('Solo Coordinación de Docencia puede realizar esta acción.','warn');const e=DB.encuestas.find(x=>x.id===d.id),q=e.preguntas.find(x=>x.id===d.q)||{t:'escala',q:'',req:true,ops:[],lo:'Muy insatisfecho',hi:'Muy satisfecho'};
+    openModal(`<div class="card-head"><h2>${d.q?'Editar':'Agregar'} pregunta</h2><button class="ibtn" type="button" data-act="closeModal" aria-label="Cerrar">${ic('x')}</button></div><form data-form="encQ" data-id="${e.id}" data-q="${d.q||''}" style="display:grid;gap:14px">
+     <div class="field"><label for="eqQ">Pregunta</label><textarea id="eqQ" rows="2" required maxlength="300">${esc(q.q)}</textarea></div>
+     <div class="form-grid"><div class="field"><label for="eqT">Tipo de respuesta</label><select id="eqT">${Object.entries(ENC_T).map(([k,l])=>`<option value="${k}" ${q.t===k?'selected':''}>${l}</option>`).join('')}</select></div>
+     <div class="field"><label for="eqLo">Texto para el valor 1 (escala)</label><input id="eqLo" value="${esc(q.lo||'Muy insatisfecho')}"></div><div class="field"><label for="eqHi">Texto para el valor 5 (escala)</label><input id="eqHi" value="${esc(q.hi||'Muy satisfecho')}"></div></div>
+     <div class="field"><label for="eqO">Opciones (una por línea, para selección única o múltiple)</label><textarea id="eqO" rows="4">${esc((q.ops||[]).join('\n'))}</textarea></div>
+     <label class="opt ln"><input type="checkbox" id="eqR" ${q.req?'checked':''}><span>Respuesta obligatoria</span></label>
+     <div class="row end"><button type="button" class="btn ghost" data-act="closeModal">Cancelar</button><button class="btn primary">Guardar pregunta</button></div></form>`)},
+  encQdel:d=>{if(!isAdm())return toast('Solo Coordinación de Docencia puede realizar esta acción.','warn');const e=DB.encuestas.find(x=>x.id===d.id);e.preguntas=e.preguntas.filter(q=>q.id!==d.q);save();toast('Pregunta eliminada. Las respuestas anteriores se conservan.','ok');render()},
+  encMv:d=>{if(!isAdm())return toast('Solo Coordinación de Docencia puede realizar esta acción.','warn');const e=DB.encuestas.find(x=>x.id===d.id),i=+d.i,j=i+(+d.d);if(j<0||j>=e.preguntas.length)return;[e.preguntas[i],e.preguntas[j]]=[e.preguntas[j],e.preguntas[i]];save();render()},
+  encCopy:d=>{const e=DB.encuestas.find(x=>x.id===d.id),per=U.encPer||e.periodo,R=encResps(e,per).filter(r=>!U.encUni||r.univId===U.encUni),cl=v=>String(v===undefined?'':Array.isArray(v)?v.join(', '):v).replace(/[;\n\r]+/g,' ');
+    copiar(['fecha;encuestado;perfil;institucion;medio;'+e.preguntas.map(q=>cl(q.q)).join(';')].concat(R.map(r=>[r.fecha.replace('T',' ').slice(0,16),cl(r.nombre),ROL_N[r.rol],cl(uni(r.univId)?.nombre||''),r.via==='forms'?'Formulario externo':'Software'].concat(e.preguntas.map(q=>cl(r.r[q.id]))).join(';'))).join('\n'),R.length+' respuestas copiadas. Péguelas en Excel.')},
   repTab:d=>{U.repTab=d.k;U.anim=true;render()},
   miProgreso:()=>{MODAL_LG=true;openModal(progresoHTML(me()))},
   copyInd:()=>{const K=indicadores(U.rep.desde,U.rep.hasta);copiar('categoria;indicador;resultado;unidad;meta;semaforo;formula;detalle\n'+K.map(k=>[k.cat,k.n,String(k.v).replace('.',','),k.u,k.meta===null?'':(k.dir+' '+k.meta),indLbl[indTone(k)],k.f,k.num].join(';')).join('\n'),'Indicadores copiados. Péguelos en Excel.')},
@@ -2155,6 +2332,24 @@ function upsert(tipo,data,univId){
   if(tipo==='doc'){const ex=DB.docentes.find(p=>p.cedula===data.cedula);if(ex)Object.assign(ex,data);else DB.docentes.push({...data,univId,clave:data.cedula,nfc:'',docs:{}})}
   else{const ex=DB.estudiantes.find(p=>p.cedula===data.cedula);if(ex){Object.assign(ex,data)}else DB.estudiantes.push({...data,univId,aval:false,clave:data.cedula,nfc:'',docs:{}})}}
 const F={
+  encResp:f=>{const e=DB.encuestas.find(x=>x.id===f.dataset.id),r={};let bad=null;
+    e.preguntas.forEach(q=>{const fs=f.querySelector(`[data-q="${q.id}"]`);let v;
+      if(q.t==='escala'){const c=f.querySelector(`input[name="${q.id}"]:checked`);v=c?+c.value:undefined}
+      else if(q.t==='unica'){const c=f.querySelector(`input[name="${q.id}"]:checked`);v=c?c.value:undefined}
+      else if(q.t==='multiple')v=[...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(c=>c.value);
+      else v=f.querySelector(`textarea[name="${q.id}"]`).value.trim();
+      const empty=v===undefined||v===''||(Array.isArray(v)&&!v.length);fs.classList.toggle('err',q.req&&empty);if(q.req&&empty&&!bad)bad=fs;if(!empty)r[q.id]=v});
+    if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});return toast('Responda las preguntas obligatorias marcadas en rojo.','warn')}
+    if(f.dataset.prev){closeModal();return toast('Vista previa: el formulario funciona. No se guardó ninguna respuesta.','ok')}
+    encGuardar(e,r,'app');closeModal();toast('¡Gracias! Sus respuestas quedaron registradas.','ok');render()},
+  encQ:f=>{const e=DB.encuestas.find(x=>x.id===f.dataset.id),g=i=>f.querySelector('#'+i),t=g('eqT').value,ops=g('eqO').value.split('\n').map(x=>x.trim()).filter(Boolean);
+    if((t==='unica'||t==='multiple')&&ops.length<2)return toast('Escriba al menos dos opciones, una por línea.','warn');
+    const q={id:f.dataset.q||encId(),t,q:g('eqQ').value.trim(),req:g('eqR').checked};if(t==='escala'){q.lo=g('eqLo').value.trim()||'Muy insatisfecho';q.hi=g('eqHi').value.trim()||'Muy satisfecho'}if(t==='unica'||t==='multiple')q.ops=ops;
+    const i=e.preguntas.findIndex(x=>x.id===q.id);if(i>=0)e.preguntas[i]=q;else e.preguntas.push(q);save();closeModal();toast('Pregunta guardada.','ok');render()},
+  encConf:f=>{const e=DB.encuestas.find(x=>x.id===f.dataset.id),g=i=>f.querySelector('#'+i),dir=[...f.querySelectorAll('input[name=dir]:checked')].map(c=>c.value),modo=f.querySelector('input[name=modo]:checked').value,url=g('ecU').value.trim();
+    if(!dir.length)return toast('Seleccione al menos un grupo de encuestados.','warn');
+    if(modo==='forms'&&!/^https?:\/\/\S+$/.test(url))return toast('Escriba el enlace completo del formulario (https://…).','warn');
+    const np=g('ecP').value.trim();Object.assign(e,{nombre:g('ecN').value.trim(),desc:g('ecD').value.trim(),dirigido:dir,modo,url,periodo:np,cierre:g('ecC').value,activa:g('ecA').checked});U.encPer='';save();toast('Configuración guardada.','ok');render()},
   login:f=>{const L=U.lg,p=f.querySelector('#lgPass').value.trim();U.lgErr='';
     if(L.perfil==='coord'){if(p===DB.config.claves.docencia)return doLogin('admin','docencia');U.lgErr='La clave de Coordinación no es correcta.'}
     else if(L.perfil==='uni'){const u=uni(L.uni);if(u&&p===u.clave)return doLogin('universidad',u.id);U.lgErr=`La clave de ${u?u.nombre:'la universidad'} no es correcta.`}
@@ -2234,6 +2429,8 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   else if(d.rotsolo!==undefined){U.rotSolo=t.checked;render()}
   else if(d.pu!==undefined){U.progUni=t.value;render()}
   else if(d.r){U.rep[d.r]=t.value;render()}
+  else if(d.encper!==undefined){U.encPer=t.value;U.pg={};render()}
+  else if(d.encuni!==undefined){U.encUni=t.value;render()}
   else if(d.punto){U.punto=t.value;render()}
   else if(d.fuera){U.fuera=t.checked}
   else if(d.sim&&t.value){const v=t.value;t.value='';(U.view==='t-comida'?procesarComida:procesarAcceso)(v)}
@@ -2264,6 +2461,7 @@ let RZ;addEventListener('resize',()=>{clearTimeout(RZ);RZ=setTimeout(()=>{if((U.
 document.addEventListener('keydown',e=>{if(!U.ver||MODAL||U.cmd||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&U.ver.i<U.ver.list.length-1)A.verNav({k:1});if(e.key==='ArrowLeft'&&U.ver.i>0)A.verNav({k:-1})});
 setInterval(()=>{const c=$('#clock');if(c)c.textContent=ftime(nowTs())},15000);
 
+['e-inicio','d-est','u-panel'].forEach(v=>{const f=VIEWS[v];VIEWS[v]=()=>{const h=f(),b=encBanner();if(!b)return h;const i=h.indexOf('<div class="page-head">');if(i<0)return b+h;let d=0,j=i;const re=/<\/?div\b/g;re.lastIndex=i;let m;while((m=re.exec(h))){d+=m[0][1]==='/'?-1:1;if(!d){j=h.indexOf('>',m.index)+1;break}}return h.slice(0,j)+b+h.slice(j)}});
 applyTheme();load();sload();render();
 /* Pantalla de bienvenida con barra de progreso */
 (function(){const sp=document.getElementById('splash');if(!sp)return;const lg=document.getElementById('spLogo');if(lg)lg.src=LOGO;
